@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indie Momo - Authentic Momo Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #c62828;
+            --secondary-color: #ff9800;
+            --dark-color: #333;
+            --light-color: #f5f5f5;
+            --text-color: #444;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--secondary-color);
+        }
+        
+        ul {
+            list-style-type: none;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            color: var(--primary-color);
+            margin-bottom: 0;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 80px;
+        }
+        
+        .hero h2 {
+            font-size: 48px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        /* Menu Section */
+        .menu {
+            background-color: #f9f9f9;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-item-content {
+            padding: 20px;
+        }
+        
+        .menu-item h3 {
+            color: var(--primary-color);
+            font-size: 22px;
+        }
+        
+        .price {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo h3 {
+            color: white;
+            font-size: 28px;
+        }
+        
+        .footer-logo span {
+            color: var(--secondary-color);
+        }
+        
+        .footer-links h4, .footer-contact h4 {
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h4:after, .footer-contact h4:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            color: #bbb;
+        }
+        
+        .footer-contact i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 14px;
+        }
+        
+        /* Page Content */
+        .page-content {
+            padding: 120px 0 80px;
+            min-height: 70vh;
+        }
+        
+        .page-content h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+        }
+        
+        .content-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+                padding: 20px 0;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Indie <span>Momo</span></h1>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" onclick="showPage('privacy')">Privacy Policy</a></li>
+                    <li><a href="#" onclick="showPage('terms')">Terms & Conditions</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page">
+            <div class="hero">
+                <div class="container">
+                    <h2>Authentic Momo Experience</h2>
+                    <p>Indie Momo brings you the most authentic and delicious momos made with fresh ingredients and traditional recipes. Experience the taste of the Himalayas right here!</p>
+                    <a href="#menu" class="btn">View Our Menu</a>
+                </div>
+            </div>
+            
+            <!-- About Preview -->
+            <section id="about" class="page">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>About Indie Momo</h2>
+                        <p>Discover our story and passion for authentic momos</p>
+                    </div>
+                    <div class="about-content">
+                        <div class="about-text">
+                            <h3>Our Story</h3>
+                            <p>Indie Momo was founded with a simple mission: to bring the authentic taste of Himalayan momos to food lovers everywhere. Our recipes have been passed down through generations, using traditional techniques and the freshest ingredients.</p>
+                            <p>We pride ourselves on creating momos that are not just food, but an experience. Each dumpling is carefully handmade with love and attention to detail.</p>
+                            <p>From our kitchen to your table, we ensure every bite is filled with flavor and authenticity.</p>
+                            <a href="#" onclick="showPage('about-full')" class="btn">Read More</a>
+                        </div>
+                        <div class="about-image">
+                            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Indie Momo restaurant interior">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Menu Preview -->
+            <section id="menu" class="page">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Our Specialties</h2>
+                        <p>Explore our delicious momo varieties</p>
+                    </div>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Steamed Momo">
+                            <div class="menu-item-content">
+                                <h3>Steamed Momo</h3>
+                                <p>Traditional steamed dumplings filled with seasoned chicken, vegetables, and aromatic spices.</p>
+                                <p class="price">₹180</p>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Fried Momo">
+                            <div class="menu-item-content">
+                                <h3>Fried Momo</h3>
+                                <p>Crispy fried dumplings with a juicy filling, served with our special homemade sauce.</p>
+                                <p class="price">₹220</p>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Jhol Momo">
+                            <div class="menu-item-content">
+                                <h3>Jhol Momo</h3>
+                                <p>Steamed momos served in a flavorful broth with herbs and spices - a Himalayan specialty.</p>
+                                <p class="price">₹250</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 40px;">
+                        <a href="#" onclick="showPage('full-menu')" class="btn">View Full Menu</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Contact Preview -->
+            <section id="contact" class="page">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Visit Us</h2>
+                        <p>We'd love to hear from you</p>
+                    </div>
+                    <div class="contact-container">
+                        <div class="contact-info">
+                            <h3>Our Location</h3>
+                            <p><i class="fas fa-map-marker-alt"></i>123 Food Street, Restaurant District, City</p>
+                            
+                            <h3>Contact Information</h3>
+                            <p><i class="fas fa-phone"></i>99993 72668</p>
+                            <p><i class="fas fa-envelope"></i>indiemomo.in@gmail.com</p>
+                            
+                            <h3>Opening Hours</h3>
+                            <p><i class="fas fa-clock"></i>Monday - Sunday: 11:00 AM - 10:30 PM</p>
+                        </div>
+                        <div class="contact-form">
+                            <form id="contactForm">
+                                <input type="text" placeholder="Your Name" required>
+                                <input type="email" placeholder="Your Email" required>
+                                <input type="tel" placeholder="Your Phone">
+                                <textarea placeholder="Your Message" required></textarea>
+                                <button type="submit" class="btn">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        
+        <!-- Full About Page -->
+        <section id="about-full" class="page" style="display:none;">
+            <div class="container page-content">
+                <h1>About Indie Momo</h1>
+                <div class="content-box">
+                    <h2>Our Journey</h2>
+                    <p>Indie Momo began as a small family-run eatery in 2015, founded by two siblings passionate about bringing authentic Himalayan flavors to the city. What started as a humble street food stall has now grown into a beloved restaurant known for its quality, authenticity, and warm hospitality.</p>
+                    
+                    <h2>Our Philosophy</h2>
+                    <p>At Indie Momo, we believe that great food starts with great ingredients. We source our vegetables from local farmers and use premium quality meats. Our spices are imported directly from the Himalayan region to ensure authentic flavors in every bite.</p>
+                    
+                    <h2>Our Chefs</h2>
+                    <p>Our culinary team is led by Chef Tenzing, who hails from Darjeeling and brings with him generations of momo-making expertise. Each member of our kitchen staff undergoes extensive training to master the art of momo preparation, from dough-making to perfect filling consistency.</p>
+                    
+                    <h2>Community Involvement</h2>
+                    <p>We're proud to be part of our local community. Indie Momo regularly participates in food festivals, charity events, and culinary workshops. We also support local schools and community initiatives through our "Momo for Education" program.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Full Menu Page -->
+        <section id="full-menu" class="page" style="display:none;">
+            <div class="container page-content">
+                <h1>Our Complete Menu</h1>
+                <div class="content-box">
+                    <h2>Vegetarian Momos</h2>
+                    <div class="menu-item">
+                        <h3>Steamed Veg Momo <span class="price">₹160</span></h3>
+                        <p>Steamed dumplings filled with fresh cabbage, carrots, onions, and spices.</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>Paneer Momo <span class="price">₹190</span></h3>
+                        <p>Delicious momos filled with spiced paneer (cottage cheese) and herbs.</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>Mushroom Momo <span class="price">₹200</span></h3>
+                        <p>Savory momos filled with finely chopped mushrooms and traditional spices.</p>
+                    </div>
+                    
+                    <h2>Non-Vegetarian Momos</h2>
+                    <div class="menu-item">
+                        <h3>Chicken Momo <span class="price">₹180</span></h3>
+                        <p>Classic steamed momos with minced chicken filling and aromatic spices.</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>Pork Momo <span class="price">₹220</span></h3>
+                        <p>Traditional Himalayan-style momos with seasoned pork filling.</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>Buff Momo <span class="price">₹200</span></h3>
+                        <p>Flavorful momos filled with tender buff (water buffalo) meat.</p>
+                    </div>
+                    
+                    <h2>Specialty Momos</h2>
+                    <div class="menu-item">
+                        <h3>Kothey Momo (Pan-fried) <span class="price">₹220</span></h3>
+                        <p>Half-steamed, half-fried momos with a crispy bottom.</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>Creamy Momo <span class="price">₹250</span></h3>
+                        <p>Steamed momos served with a rich, creamy sauce.</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>Cheese Momo <span class="price">₹240</span></h3>
+                        <p>Momo filled with a blend of cheese and vegetables or meat.</p>
+                    </div>
+                    
+                    <h2>Beverages</h2>
+                    <div class="menu-item">
+                        <h3>Traditional Butter Tea <span class="price">₹80</span></h3>
+                        <p>Authentic Himalayan butter tea.</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>Sea Buckthorn Juice <span class="price">₹120</span></h3>
+                        <p>Healthy and refreshing Himalayan berry juice.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Privacy Policy Page -->
+        <section id="privacy" class="page" style="display:none;">
+            <div class="container page-content">
+                <h1>Privacy Policy</h1>
+                <div class="content-box">
+                    <h2>Information We Collect</h2>
+                    <p>Indie Momo collects information you provide directly to us, such as when you create an account, make a reservation, place an order, or contact us. This may include your name, email address, phone number, delivery address, and payment information.</p>
+                    
+                    <h2>How We Use Your Information</h2>
+                    <p>We use the information we collect to:
+                    <ul>
+                        <li>Process your orders and reservations</li>
+                        <li>Send you important updates about your orders</li>
+                        <li>Respond to your comments and questions</li>
+                        <li>Improve our services and customer experience</li>
+                        <li>Send promotional communications (with your consent)</li>
+                    </ul>
+                    </p>
+                    
+                    <h2>Information Sharing</h2>
+                    <p>We do not sell, trade, or otherwise transfer your personally identifiable information to outside parties except to trusted third parties who assist us in operating our website, conducting our business, or serving you, so long as those parties agree to keep this information confidential.</p>
+                    
+                    <h2>Security</h2>
+                    <p>We implement a variety of security measures to maintain the safety of your personal information. All transactions are processed through a secure gateway provider and are not stored or processed on our servers.</p>
+                    
+                    <h2>Cookies</h2>
+                    <p>We use cookies to enhance your experience on our site. Cookies are small files that a site transfers to your computer's hard drive through your web browser that enable the site's systems to recognize your browser and capture certain information.</p>
+                    
+                    <h2>Changes to Privacy Policy</h2>
+                    <p>We may update this privacy policy from time to time. We will notify you of any changes by posting the new privacy policy on this page. You are advised to review this privacy policy periodically for any changes.</p>
+                    
+                    <p>Last updated: June 2023</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Terms & Conditions Page -->
+        <section id="terms" class="page" style="display:none;">
+            <div class="container page-content">
+                <h1>Terms & Conditions</h1>
+                <div class="content-box">
+                    <h2>Acceptance of Terms</h2>
+                    <p>By accessing and using the Indie Momo website or placing an order through our platform, you accept and agree to be bound by these Terms and Conditions.</p>
+                    
+                    <h2>Ordering and Payment</h2>
+                    <p>All orders placed through our website are subject to availability and confirmation. We reserve the right to refuse or cancel any order for any reason, including limitations on quantities available for purchase, inaccuracies, or errors in product or pricing information.</p>
+                    
+                    <h2>Pricing and Taxes</h2>
+                    <p>All prices listed are in Indian Rupees (₹) and include applicable taxes unless otherwise stated. We reserve the right to adjust prices at any time without prior notice.</p>
+                    
+                    <h2>Delivery</h2>
+                    <p>Delivery times are estimates only and may vary based on factors beyond our control. We are not responsible for delays caused by traffic, weather conditions, or incorrect delivery information provided by the customer.</p>
+                    
+                    <h2>Cancellation Policy</h2>
+                    <p>Orders may be cancelled without charge up to 30 minutes after placing the order. After this period, a cancellation fee may apply. For dine-in reservations, please cancel at least 2 hours in advance to avoid cancellation charges.</p>
+                    
+                    <h2>Quality and Food Safety</h2>
+                    <p>We take utmost care in preparing and packaging your food. However, if you have any concerns about food quality or safety, please contact us immediately at indiemomo.in@gmail.com or call 99993 72668.</p>
+                    
+                    <h2>Limitation of Liability</h2>
+                    <p>Indie Momo shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use our services.</p>
+                    
+                    <h2>Governing Law</h2>
+                    <p>These Terms and Conditions shall be governed by and construed in accordance with the laws of India, without regard to its conflict of law provisions.</p>
+                    
+                    <p>Last updated: June 2023</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Page -->
+        <section id="contact-page" class="page" style="display:none;">
+            <div class="container page-content">
+                <h1>Contact Us</h1>
+                <div class="content-box">
+                    <div class="contact-container">
+                        <div class="contact-info">
+                            <h3>Get in Touch</h3>
+                            <p>We'd love to hear from you! Whether you have a question about our menu, want to provide feedback, or need assistance with an order, our team is here to help.</p>
+                            
+                            <h3>Visit Our Restaurant</h3>
+                            <p><i class="fas fa-map-marker-alt"></i>123 Food Street, Restaurant District, City - 560001</p>
+                            
+                            <h3>Contact Information</h3>
+                            <p><i class="fas fa-phone"></i>99993 72668</p>
+                            <p><i class="fas fa-envelope"></i>indiemomo.in@gmail.com</p>
+                            
+                            <h3>Business Hours</h3>
+                            <p><i class="fas fa-clock"></i>Monday - Sunday: 11:00 AM - 10:30 PM</p>
+                            <p><i class="fas fa-utensils"></i>Last order for dine-in: 10:00 PM</p>
+                            <p><i class="fas fa-motorcycle"></i>Last order for delivery: 9:30 PM</p>
+                            
+                            <h3>Follow Us</h3>
+                            <div style="margin-top: 15px;">
+                                <a href="#" style="font-size: 24px; margin-right: 15px;"><i class="fab fa-facebook"></i></a>
+                                <a href="#" style="font-size: 24px; margin-right: 15px;"><i class="fab fa-instagram"></i></a>
+                                <a href="#" style="font-size: 24px; margin-right: 15px;"><i class="fab fa-twitter"></i></a>
+                                <a href="#" style="font-size: 24px;"><i class="fab fa-zomato"></i></a>
+                            </div>
+                        </div>
+                        <div class="contact-form">
+                            <h3>Send Us a Message</h3>
+                            <form id="contactPageForm">
+                                <input type="text" placeholder="Your Name" required>
+                                <input type="email" placeholder="Your Email" required>
+                                <input type="tel" placeholder="Your Phone Number" required>
+                                <select style="width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;" required>
+                                    <option value="" disabled selected>Select Subject</option>
+                                    <option value="reservation">Table Reservation</option>
+                                    <option value="order">Order Inquiry</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="complaint">Complaint</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <textarea placeholder="Your Message" required></textarea>
+                                <button type="submit" class="btn">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>Indie <span>Momo</span></h3>
+                    <p>Authentic Himalayan momos made with traditional recipes and fresh ingredients.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('about-full')">About Us</a></li>
+                        <li><a href="#" onclick="showPage('full-menu')">Full Menu</a></li>
+                        <li><a href="#" onclick="showPage('contact-page')">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('privacy')">Privacy Policy</a></li>
+                        <li><a href="#" onclick="showPage('terms')">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i>123 Food Street, Restaurant District, City</p>
+                    <p><i class="fas fa-phone"></i>99993 72668</p>
+                    <p><i class="fas fa-envelope"></i>indiemomo.in@gmail.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Indie Momo Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.querySelector('i').classList.toggle('fa-bars');
+            mobileMenuBtn.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+            });
+        });
+        
+        // Page navigation function
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Update URL hash for home page sections
+            if (pageId === 'home') {
+                window.location.hash = '';
+                document.getElementById('home').style.display = 'block';
+            } else {
+                window.location.hash = pageId;
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            return false;
+        }
+        
+        // Handle form submissions
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+        
+        document.getElementById('contactPageForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for contacting Indie Momo! We will respond to your message within 24 hours.');
+            this.reset();
+        });
+        
+        // Handle initial page load based on hash
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.substring(1);
+            const validPages = ['home', 'about-full', 'full-menu', 'privacy', 'terms', 'contact-page'];
+            
+            if (hash && validPages.includes(hash)) {
+                showPage(hash);
+            } else {
+                // Show home page by default
+                document.getElementById('home').style.display = 'block';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                // Only process internal page links
+                if (href === '#home' || href === '#about' || href === '#menu' || href === '#contact') {
+                    e.preventDefault();
+                    
+                    // If we're already on home page, scroll to section
+                    if (document.getElementById('home').style.display === 'block') {
+                        const targetId = href.substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    } else {
+                        // Otherwise, show home page first
+                        showPage('home');
+                        
+                        // Then scroll to section after a short delay
+                        setTimeout(() => {
+                            const targetId = href.substring(1);
+                            const targetElement = document.getElementById(targetId);
+                            
+                            if (targetElement) {
+                                window.scrollTo({
+                                    top: targetElement.offsetTop - 80,
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }, 300);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
